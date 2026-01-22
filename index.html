@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DELHI PHOTOGRAPHER | Luxury Wedding Cinema | Deepak Rajput</title>
+    
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Montserrat:wght@100;300;400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --pure-black: #000000;
+            --deep-black: #050505;
+            --gold: #D9C5B2; 
+            --gold-bright: #E5D5C5;
+            --gold-soft: rgba(217, 197, 178, 0.12);
+            --white: #ffffff;
+            --font-clean: 'Montserrat', sans-serif;
+            --font-royal: 'Cinzel', serif;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        /* --- GLOBAL BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { background: var(--pure-black); color: var(--white); font-family: var(--font-clean); overflow-x: hidden; width: 100%; }
+        
+        a { text-decoration: none !important; color: inherit !important; transition: 0.4s; }
+
+        /* --- MAGIC INTRO (PREMIUM REVEAL) --- */
+        #magic-intro { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: #000; }
+        .intro-container { text-align: center; z-index: 10001; }
+        .intro-logo-text { font-family: var(--font-royal); font-size: 1.5rem; letter-spacing: 15px; color: var(--gold); opacity: 0; transform: translateY(20px); animation: revealText 1.5s forwards 0.5s; }
+        .intro-line { width: 0; height: 1px; background: var(--gold); margin: 20px auto; animation: growLine 1s forwards 1s; }
+        
+        @keyframes revealText { to { opacity: 1; transform: translateY(0); } }
+        @keyframes growLine { to { width: 150px; } }
+
+        .shutter { position: absolute; left: 0; width: 100%; height: 50.1%; background: #000; transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1); }
+        .shutter-top { top: 0; }
+        .shutter-bottom { bottom: 0; }
+        
+        body.loaded #magic-intro .shutter-top { transform: translateY(-100%); }
+        body.loaded #magic-intro .shutter-bottom { transform: translateY(100%); }
+        body.loaded #magic-intro .intro-container { opacity: 0; transition: 0.8s; visibility: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav { position: fixed; top: 0; width: 100%; padding: 30px 6%; display: flex; justify-content: space-between; align-items: center; z-index: 900; transition: 0.5s ease; }
+        nav.scrolled { background: rgba(0,0,0,0.98); padding: 15px 6%; border-bottom: 1px solid var(--gold-soft); backdrop-filter: blur(15px); }
+        .logo { font-family: var(--font-royal); font-size: 1.1rem; letter-spacing: 4px; font-weight: 700; }
+        .logo span { color: var(--gold); }
+        .nav-links a { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 30px; opacity: 0.6; font-weight: 300; }
+        .nav-links a:hover { opacity: 1; color: var(--gold) !important; }
+
+        /* --- CLEAN HERO --- */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+        .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: 2s; z-index: 1; transform: scale(1.1); }
+        .slide-bg.active { opacity: 0.45; transform: scale(1); }
+        .hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle, transparent 20%, #000 100%); z-index: 2; }
+        
+        .hero-content { position: relative; z-index: 10; max-width: 900px; padding: 0 20px; }
+        .hero-content h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 9vw, 6.5rem); font-weight: 300; font-style: italic; line-height: 1.1; margin-bottom: 50px; opacity: 0.9; }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        
+        .btn-gold { padding: 18px 45px; border: 1px solid var(--gold); color: #fff; font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; background: transparent; cursor: pointer; }
+        .btn-gold:hover { background: var(--gold); color: #000; }
+
+        /* --- DIRECTOR --- */
+        .director-section { padding: 120px 6%; background: #030303; }
+        .d-card { max-width: 1000px; margin: 0 auto; display: flex; gap: 60px; align-items: center; }
+        .d-img { flex: 1; border: 1px solid var(--gold); padding: 8px; position: relative; }
+        .d-img img { width: 100%; display: block; filter: grayscale(100%); transition: 0.8s; }
+        .d-img:hover img { filter: grayscale(0%); }
+        .d-info { flex: 1.4; }
+        .d-quote { font-family: var(--font-serif); font-size: 2rem; font-style: italic; color: var(--gold); margin-bottom: 25px; border-left: 2px solid var(--gold); padding-left: 30px; }
+
+        /* --- SERVICES (12 ITEMS) --- */
+        .services { padding: 100px 6%; background: #000; }
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-family: var(--font-royal); font-size: 1.8rem; letter-spacing: 8px; color: var(--gold); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .s-box { background: #080808; padding: 50px 30px; border: 1px solid #111; transition: 0.5s; text-align: center; }
+        .s-box:hover { border-color: var(--gold); background: #0c0c0c; transform: translateY(-10px); }
+        .s-box i { font-size: 1.8rem; color: var(--gold); margin-bottom: 20px; }
+        .s-box h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 15px; color: var(--gold-bright); }
+        .s-box p { font-size: 0.8rem; color: #777; line-height: 1.8; letter-spacing: 1px; }
+
+        /* --- MASSIVE GALLERY --- */
+        .gallery-container { padding: 80px 2%; background: #050505; }
+        .masonry { column-count: 4; column-gap: 15px; }
+        .masonry-item { break-inside: avoid; margin-bottom: 15px; overflow: hidden; border: 1px solid #1a1a1a; }
+        .masonry-item img { width: 100%; display: block; filter: brightness(0.6) grayscale(100%); transition: 0.7s; }
+        .masonry-item:hover img { filter: brightness(1) grayscale(0%); transform: scale(1.05); }
+
+        /* --- REVIEWS --- */
+        .reviews { padding: 100px 6%; background: #000; }
+        .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .r-card { background: #060606; padding: 50px; border-top: 1px solid var(--gold); position: relative; }
+        .r-card p { font-family: var(--font-serif); font-style: italic; color: #999; font-size: 1.3rem; margin-bottom: 25px; }
+        .r-card span { font-size: 0.7rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+
+        /* --- BIG FOOTER --- */
+        footer { padding: 120px 6% 40px; background: #020202; border-top: 1px solid var(--gold-soft); }
+        .f-grid { display: grid; grid-template-columns: 2fr 1fr 1.2fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .f-brand h2 { font-family: var(--font-royal); letter-spacing: 5px; color: var(--gold); margin-bottom: 30px; }
+        .f-brand p { font-family: var(--font-serif); font-size: 1.3rem; color: #555; font-style: italic; max-width: 400px; }
+        .f-title { color: var(--gold); letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 30px; text-transform: uppercase; }
+        .f-links li { list-style: none; margin-bottom: 15px; font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+        .f-links a:hover { color: var(--gold); }
+        
+        .social-box { margin-top: 40px; display: flex; gap: 25px; }
+        .social-box i { font-size: 1.4rem; color: var(--gold); }
+        
+        .f-bottom { border-top: 1px solid #111; padding-top: 40px; text-align: center; }
+        .f-bottom p { font-size: 0.6rem; color: #222; letter-spacing: 5px; text-transform: uppercase; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 1024px) { .masonry { column-count: 3; } .f-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { 
+            .masonry { column-count: 2; } 
+            .d-card { flex-direction: column; text-align: center; }
+            .f-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        /* --- WA FLOAT --- */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <!-- Magic Intro -->
+    <div id="magic-intro">
+        <div class="shutter shutter-top"></div>
+        <div class="intro-container">
+            <div class="intro-logo-text">DELHI PHOTOGRAPHER</div>
+            <div class="intro-line"></div>
+            <p style="letter-spacing: 5px; font-size: 0.5rem; color: #555;">CREATIVE • ARTISTIC • JOYFUL</p>
+        </div>
+        <div class="shutter shutter-bottom"></div>
+    </div>
+
+    <!-- Nav -->
+    <nav id="navbar">
+        <a href="#" class="logo">DELHI<span>PHOTOGRAPHER</span></a>
+        <div class="nav-links">
+            <a href="#about">Director</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Visuals</a>
+            <a href="#reviews">Testimonials</a>
+            <a href="#contact">Inquiry</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="slide-bg active" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070');"></div>
+        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2070');"></div>
+        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <span style="letter-spacing: 12px; font-size: 0.6rem; color: var(--gold); display: block; margin-bottom: 25px;">WORLDWIDE COVERAGE • DELHI NCR</span>
+            <h1>Artistry in Every Frame.</h1>
+            <div class="hero-btns">
+                <a href="https://wa.me/919958786011" class="btn-gold">Reserve Your Date</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Director -->
+    <section class="director-section" id="about">
+        <div class="d-card" data-aos="fade-up">
+            <div class="d-img">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800" alt="Deepak Rajput">
+            </div>
+            <div class="d-info">
+                <div class="d-quote">"We don't just take pictures; we capture the legacy of love."</div>
+                <h2>Deepak Rajput</h2>
+                <p style="margin-top: 20px; color: #777; line-height: 1.8;">Leading the frontier of luxury wedding cinema in India, Deepak Rajput has dedicated his career to the art of visual narrative. Every click is a blend of creative vision and pure emotion.</p>
+                <div class="social-box">
+                    <a href="https://instagram.com/delhiphotographer.in"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/DelhiPhotographer"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services (12) -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>LUXURY SERVICES</h2>
+        </div>
+        <div class="service-grid">
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-video"></i>
+                <h3>Wedding Cinema</h3>
+                <p>Cinematic 4K storytelling tailored for grand celebrations.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-heart"></i>
+                <h3>Candid Artistry</h3>
+                <p>Capturing unscripted raw emotions without interference.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-camera"></i>
+                <h3>Pre-Wedding</h3>
+                <p>Conceptual outdoor shoots at exotic Indian & Global locations.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-book-open"></i>
+                <h3>Elite Albums</h3>
+                <p>Museum-grade handcrafted luxury albums for lifetime memories.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-baby"></i>
+                <h3>Baby Portraits</h3>
+                <p>Specialized fine-art newborn and toddler studio sessions.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-female"></i>
+                <h3>Maternity Art</h3>
+                <p>Celebrating the journey of motherhood with elegant aesthetics.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-helicopter"></i>
+                <h3>Drone Cinema</h3>
+                <p>Breathtaking aerial cinematography for a grand event perspective.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-broadcast-tower"></i>
+                <h3>Live Streaming</h3>
+                <p>Worldwide HD broadcast of your ceremony for your loved ones.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-tshirt"></i>
+                <h3>Fashion Shoots</h3>
+                <p>Elite editorial shoots for brands and professional portfolios.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-users"></i>
+                <h3>Corporate Galas</h3>
+                <p>High-end documentation for luxury brands and corporate events.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-glass-cheers"></i>
+                <h3>Post-Wedding</h3>
+                <p>Romantic intimate sessions after the grand wedding celebration.</p>
+            </div>
+            <div class="s-box" data-aos="fade-up">
+                <i class="fas fa-gem"></i>
+                <h3>Fine Art Print</h3>
+                <p>Large scale canvas and gallery prints for your living spaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive Masonry Gallery (40 Image slots logic) -->
+    <section class="gallery-container" id="gallery">
+        <div class="masonry" data-aos="fade-up">
+            <!-- Loop these placeholders for 40 images -->
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1513274815586-419020d91d1e?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600"></div>
+            <!-- Duplicate for total 40 -->
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1512101176959-c557f3516787?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1541250848049-b4f71413cc30?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1472653431158-6364773b2a56?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1525462846142-9907474472fc?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1522673607200-164848efeea1?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600"></div>
+            <!-- Re-repeating for volume -->
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1513274815586-419020d91d1e?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1512101176959-c557f3516787?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1541250848049-b4f71413cc30?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1472653431158-6364773b2a56?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1525462846142-9907474472fc?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1522673607200-164848efeea1?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600"></div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="section-title"><h2>CLIENT TESTIMONIALS</h2></div>
+        <div class="r-grid">
+            <div class="r-card" data-aos="fade-up">
+                <p>"The 4K cinematography is world-class. Deepak and his team are Delhi's absolute finest."</p>
+                <span>— Rohan & Pooja (Couple)</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Every frame feels like a Bollywood movie. Unmatched luxury quality and professionalism."</p>
+                <span>— The Malhotra Family</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Magical results for our baby shoot! So patient and creative with toddlers."</p>
+                <span>— Megha Arora (Mother)</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Deepak knows his craft perfectly. Best experience for our grand destination wedding."</p>
+                <span>— Aditya & Ananya</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Professional, reliable and simply breathtaking visuals. Highly recommended."</p>
+                <span>— Vikram & Sneha</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"The album they created is a piece of art. Worth every single penny."</p>
+                <span>— Mr. & Mrs. Singhania</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Big Footer -->
+    <footer id="contact">
+        <div class="f-grid">
+            <div class="f-brand">
+                <h2>DELHI<span>PHOTOGRAPHER</span></h2>
+                <p>Capturing the essence of human emotion through the lens of pure luxury since 2012.</p>
+                <div class="social-box">
+                    <a href="https://instagram.com/delhiphotographer.in"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/DelhiPhotographer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-vimeo-v"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="f-title">Quick Links</h4>
+                <ul class="f-links">
+                    <li><a href="#about">The Director</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Contact Us</h4>
+                <ul class="f-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Delhi NCR, India</li>
+                    <li><a href="tel:+919958786011"><i class="fas fa-phone"></i> +91 99587 86011</a></li>
+                    <li><a href="mailto:deepak@delhiphotographer.in"><i class="fas fa-envelope"></i> deepak@delhiphotographer.in</a></li>
+                    <li><i class="fas fa-clock"></i> 10:00 AM - 08:00 PM</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="f-title">Specialization</h4>
+                <ul class="f-links">
+                    <li>Cinematography</li>
+                    <li>Luxury Albums</li>
+                    <li>Global Destination</li>
+                    <li>Drone Artistry</li>
+                </ul>
+            </div>
+        </div>
+        <div class="f-bottom">
+            <p>© 2026 DELHI PHOTOGRAPHER | DIRECTOR: DEEPAK RAJPUT | ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <!-- WA Float -->
+    <a href="https://wa.me/919958786011" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp" style="color:white; font-size: 2rem;"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-bg');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        window.addEventListener('load', () => { 
+            setTimeout(() => { 
+                document.body.classList.add('loaded');
+                setTimeout(() => { document.getElementById('magic-intro').style.display = 'none'; }, 1200);
+            }, 2500); 
+        });
+
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        };
+    </script>
+</body>
+</html>
